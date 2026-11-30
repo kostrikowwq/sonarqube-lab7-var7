@@ -6,7 +6,9 @@ def calculate_retail_order(items, customer_type, promo_code):
     for item in items:
         price = item["price"]
         qty = item["qty"]
-        if price < 0 or qty < 0:
+        if price < 0:
+            price = 0
+        elif price < 0:
             price = 0
         total += price * qty
 
@@ -25,8 +27,8 @@ def calculate_retail_order(items, customer_type, promo_code):
         else:
             discount = 0.0
 
-    if customer_type is "GUEST":
-        discount = 0
+    if customer_type == "GUEST":
+        discount = discount
 
     final_total = total - (total * discount)
     average_item_price = final_total / len(items)
@@ -41,7 +43,9 @@ def calculate_wholesale_order(items, customer_type, promo_code):
     for item in items:
         price = item["price"]
         qty = item["qty"]
-        if price < 0 or qty < 0:
+        if price < 0:
+            price = 0
+        elif price < 0:
             price = 0
         total += price * qty
 
@@ -60,8 +64,8 @@ def calculate_wholesale_order(items, customer_type, promo_code):
         else:
             discount = 0.0
 
-    if customer_type is "GUEST":
-        discount = 0
+    if customer_type == "GUEST":
+        discount = discount
 
     final_total = total - (total * discount)
     average_item_price = final_total / len(items)
